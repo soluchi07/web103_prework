@@ -1,9 +1,61 @@
 import React from 'react'
+import { supabase } from '../client';
+import { Link } from 'react-router-dom';
+import { useState, useRef, useEffect } from 'react'
+import CreatorCard from '../components/CreatorCard'
+import '../css/Home.css'
+
 
 export default function Home() {
-  return (
-    <div>
-      Home
-    </div>
-  )
+
+    const [numCreator, setNumCreator] = useState(0)
+    const [creators, setCreators] = useState([])
+  
+    useEffect(() => {
+    const fetchPost = async () => {
+        const {data} = await supabase
+        .from('creators')
+        .select()
+        .order('created_at', { ascending: false })
+
+        // set state of posts
+        setCreators(data)
+        // console.log(data)
+    }
+
+        fetchPost();
+    }, [])
+
+    return (
+        <div className="home-container">
+            <div className="home-header">
+                <h2>Featured Creators</h2>
+                <Link to="/new" className="btn-new-creator">
+                    Add Creator
+                </Link>
+            </div>
+
+            {!creators ? (
+                <div className="empty-state">
+                    <p>No creators found. Be the first to add one!</p>
+                    <Link to="/new" className="btn-empty-state">
+                        Create a Creator
+                    </Link>
+                </div>
+            ) : (
+                <div className="creators-grid">
+                    {creators.map((creator) => (
+                        
+                        <CreatorCard
+                            name={creator.name}
+                            description={creator.description}
+                            url={creator.url}
+                            imageURL={creator.imageURL}
+                            id = {creator.id}
+                        />
+                    ))}
+                </div>
+            )}
+        </div>
+    )
 }

@@ -1,0 +1,107 @@
+.home-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  min-height: calc(100vh - 200px);
+}
+
+.home-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40px;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.home-header h2 {
+  margin: 0;
+  color: var(--primary);
+}
+
+.btn-new-creator {
+  display: inline-block;
+  padding: 12px 24px;
+  background-color: var(--primary);
+  color: var(--background);
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: 700;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+  font-size: 1rem;
+}
+
+.btn-new-creator:hover {
+  background-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.creators-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+.creator-card-link {
+  text-decoration: none;
+  color: inherit;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  text-align: center;
+  gap: 20px;
+  min-height: 400px;
+  border: 2px dashed var(--secondary);
+  border-radius: 12px;
+  background-color: rgba(0, 0, 0, 0.02);
+}
+
+.empty-state p {
+  font-size: 1.2rem;
+  color: var(--secondary);
+  margin: 0;
+}
+
+.btn-empty-state {
+  display: inline-block;
+  padding: 12px 24px;
+  background-color: var(--primary);
+  color: var(--background);
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: 700;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+  font-size: 1rem;
+}
+
+.btn-empty-state:hover {
+  background-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+  .home-container {
+    padding: 20px 15px;
+  }
+
+  .home-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .creators-grid {
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .creators-grid {
+    grid-template-columns: 1fr;
+  }
+}
