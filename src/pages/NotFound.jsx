@@ -11,7 +11,7 @@ export default function NotFound() {
         <p className="not-found-message">I think you might be lost there bud</p>
         <p className="not-found-description">
           It looks like the creator you're searching for doesn't exist. 
-          Maybe they're still waiting to be added to the Creatoverse!
+          Maybe they're still waiting to be added to the CreatorVerse!
         </p>
         <Link to="/" className="btn-home">
           Return to Home

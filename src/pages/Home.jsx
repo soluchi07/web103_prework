@@ -46,9 +46,6 @@ export default function Home() {
             ) : !creators || creators.length === 0 ? (
                 <div className="empty-state">
                     <p>No creators found. Be the first to add one!</p>
-                    <Link to="/new" className="btn-empty-state">
-                        Create a Creator
-                    </Link>
                 </div>
             ) : (
                 <div className="creators-grid">
