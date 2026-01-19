@@ -10,9 +10,11 @@ export default function Home() {
 
     const [numCreator, setNumCreator] = useState(0)
     const [creators, setCreators] = useState([])
+    const [loading, setLoading] = useState(true)
   
     useEffect(() => {
     const fetchPost = async () => {
+        setLoading(true)
         const {data} = await supabase
         .from('creators')
         .select()
@@ -20,6 +22,7 @@ export default function Home() {
 
         // set state of posts
         setCreators(data)
+        setLoading(false)
         // console.log(data)
     }
 
@@ -35,7 +38,12 @@ export default function Home() {
                 </Link>
             </div>
 
-            {!creators ? (
+            {loading ? (
+                <div className="loading-container">
+                    <div className="spinner"></div>
+                    <p>Loading creators...</p>
+                </div>
+            ) : !creators || creators.length === 0 ? (
                 <div className="empty-state">
                     <p>No creators found. Be the first to add one!</p>
                     <Link to="/new" className="btn-empty-state">
